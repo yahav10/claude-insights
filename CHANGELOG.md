@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.4 — 5 December 2026
 
 - Added a synthetic first-run report and reproducible output example.
 - Added `analyze --no-history` for previews that do not save local run history.
