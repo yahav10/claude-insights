@@ -4,7 +4,7 @@ description: |
   Prevents builds failed due to missing imports.
   Use when encountering build failures, especially when adding new modules.
   Do NOT use for adding a single well-known dependency to one file.
-allowed-tools: ["Read", "Glob", "Grep", "Bash"]
+allowed-tools: Read Glob Grep Bash
 context: fork
 argument-hint: "<module-or-package-path>"
 ---

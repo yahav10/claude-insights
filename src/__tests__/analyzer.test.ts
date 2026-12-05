@@ -429,7 +429,7 @@ describe('buildSkills', () => {
   it('includes allowed-tools in frontmatter', () => {
     const data = makeReportData({ frictions: [makeFriction()] });
     const skills = buildSkills(data);
-    expect(skills[0].content).toContain('allowed-tools:');
+    expect(skills[0].content).toContain('allowed-tools: Read Glob Grep Bash');
   });
 
   it('includes context: fork in frontmatter', () => {
