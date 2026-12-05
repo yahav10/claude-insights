@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn Claude Code insight reports into reviewable project improvements.">
+  <title>claude-insights — Review the friction. Improve the workflow.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar wrap">
+    <a class="brand" href="https://github.com/yahav10/claude-insights">↗ claude-insights</a>
+    <nav aria-label="Main navigation">
+      <a href="#example">Example</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/yahav10/claude-insights#readme">Docs</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <p class="eyebrow">FROM /INSIGHT TO A REVIEWABLE NEXT STEP</p>
+      <h1>Find the friction.<br><em>Fix what matters.</em></h1>
+      <p class="lede">claude-insights reads a Claude Code /insight report and drafts tasks, rules, and skills based on the patterns it finds. Review each suggestion before using it in your project.</p>
+      <div class="actions">
+        <a class="button" href="../examples/first-run/README.md">Try the example <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://www.npmjs.com/package/claude-insights">View on npm <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="meta">Node.js 20+ · MIT licensed · Source on <a href="https://github.com/yahav10/claude-insights">GitHub</a></p>
+    </section>
+    <section class="proof" id="example">
+      <div class="wrap proof-grid">
+        <div>
+          <p class="eyebrow">A CONCRETE EXAMPLE</p>
+          <h2>One report finding. One rule to consider.</h2>
+          <p>The synthetic report describes builds failing because import paths were missed when adding modules. The generated to-do points to a rule you can inspect and adapt.</p>
+          <a class="text-link" href="../examples/first-run/report.html">See the report <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="trace" aria-label="Example report finding and generated suggestion">
+          <p class="trace-label">REPORT FINDING</p>
+          <p>“Builds failed due to missing imports.”</p>
+          <div class="trace-arrow" aria-hidden="true">↓</div>
+          <p class="trace-label">SUGGESTED CLAUDE.MD RULE</p>
+          <p>“Always verify import paths after moving or adding files”</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap steps" id="how">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>From report to review in three steps.</h2>
+      <div class="step-grid">
+        <article><span>01</span><h3>Point to a report</h3><p>Use an existing /insight HTML report or the synthetic example.</p></article>
+        <article><span>02</span><h3>Generate a preview</h3><p>Choose an output directory to collect tasks, rules, settings, and skills.</p></article>
+        <article><span>03</span><h3>Review and decide</h3><p>Trace suggestions to the report, then copy only what fits your project.</p></article>
+      </div>
+      <div class="command"><span>TRY THE PACKAGE</span><code>npm install -g claude-insights</code></div>
+      <p class="footnote">The example uses <code>--no-history</code> and an explicit output directory. The <code>--apply</code> option writes changes into a project. <a href="../README.md">Read the quick start</a> before applying suggestions.</p>
+    </section>
+    <section class="faq wrap">
+      <p class="eyebrow">QUESTIONS</p>
+      <h2>Before you run it</h2>
+      <details><summary>Where does it find reports?</summary><p>Pass an HTML path, or let the CLI look for ~/.claude/usage-data/report.html.</p></details>
+      <details><summary>What files does the sample create?</summary><p>A to-do list, CLAUDE.md additions, settings suggestions, one skill, and a placement guide in the chosen output directory.</p></details>
+      <details><summary>Does the preview edit my project?</summary><p>The sample command writes only to its output directory. The separate --apply option merges suggestions into a project.</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><span>claude-insights</span><a href="https://github.com/yahav10/claude-insights/blob/main/LICENSE">MIT License</a></footer>
+</body>
+</html>

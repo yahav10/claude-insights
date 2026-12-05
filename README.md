@@ -15,17 +15,21 @@ hook settings, MCP server recommendations, and custom skills — all tailored to
 
 ---
 
-## ⚡ Quick Start
+## ⚡ Try it with a sample report
+
+This synthetic report shows a build failure caused by stale import paths. Node.js 20 or newer is required.
 
 ```bash
-# Install globally
-npm install -g claude-insights
-
-# Auto-detect report and apply improvements
-claude-insights analyze --apply
+git clone https://github.com/yahav10/claude-insights.git
+cd claude-insights
+npm ci
+npm run build
+node bin/claude-insights.js analyze examples/first-run/report.html -o ./example-output --no-history
 ```
 
-That's it. Your CLAUDE.md, settings, and skills are updated automatically.
+Open `example-output/insights-todo.md` and `example-output/CLAUDE.md-additions.md`. The sample's build failure leads to a suggestion to verify import paths after moving or adding files. Review that suggestion against your project before copying it. The command writes five generated files inside `example-output/` and does not edit a project or save run history. See [the sample walkthrough](examples/first-run/README.md) for the exact files and expected result.
+
+For your own report, install with `npm install -g claude-insights`, then run `claude-insights analyze path/to/report.html -o ./insights-preview`. Without a report path, the CLI searches `~/.claude/usage-data/report.html`. Without `-o`, it prompts for an output directory. `--apply` merges suggestions into the selected project and also writes run history unless `--no-history` is set.
 
 ---
 
@@ -94,6 +98,7 @@ claude-insights analyze ~/.claude/usage-data/report.html
 | `--apply` | analyze, watch | Merge directly into project |
 | `--facets [dir]` | analyze, watch | Include session facet data |
 | `--wait [seconds]` | analyze | Wait for report (default 300s) |
+| `--no-history` | analyze | Skip saving this run to local history |
 
 ---
 
