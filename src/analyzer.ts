@@ -365,7 +365,7 @@ export function buildSkills(data: ReportData): SkillFile[] {
       content: `---
 name: ${skillName}
 description: ${descYaml}
-allowed-tools: ["Read", "Glob", "Grep", "Bash"]
+allowed-tools: Read Glob Grep Bash
 context: fork
 argument-hint: "${argHint}"
 ---

@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "prompt",
+        "description": "Addresses friction: \"Build Failures\"",
+        "prompt": "Before modifying imports or build configuration: verify the change against existing import conventions in sibling files."
+      }
+    ]
+  }
+}

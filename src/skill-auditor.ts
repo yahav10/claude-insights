@@ -259,7 +259,7 @@ function checkAllowedTools(parsed: ParsedSkill): AuditCheck {
     message: hasField
       ? 'allowed-tools field present'
       : 'missing allowed-tools field',
-    suggestion: hasField ? undefined : 'Add allowed-tools to frontmatter:\n   allowed-tools: ["Read", "Glob", "Grep", "Bash"]',
+    suggestion: hasField ? undefined : 'Add allowed-tools to frontmatter:\n   allowed-tools: Read Glob Grep Bash',
     fixable: true,
   };
 }
@@ -463,8 +463,8 @@ export function applyFixes(parsed: ParsedSkill, checks: AuditCheck[]): FixResult
   for (const check of failedFixable) {
     switch (check.id) {
       case 'allowed-tools':
-        fmInsertions.push('allowed-tools: ["Read", "Glob", "Grep", "Bash"]');
-        changes.push('Added allowed-tools: ["Read", "Glob", "Grep", "Bash"]');
+        fmInsertions.push('allowed-tools: Read Glob Grep Bash');
+        changes.push('Added allowed-tools: Read Glob Grep Bash');
         break;
       case 'has-metadata':
         fmInsertions.push('metadata:\n  author: your-team\n  version: 1.0.0');

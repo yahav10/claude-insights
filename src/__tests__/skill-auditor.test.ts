@@ -292,7 +292,7 @@ describe('applyFixes', () => {
     const parsed = parseSkillFile(filePath);
     const checks = runChecks(parsed);
     const { content: fixed } = applyFixes(parsed, checks);
-    expect(fixed).toContain('allowed-tools:');
+    expect(fixed).toContain('allowed-tools: Read Glob Grep Bash');
   });
 
   it('appends negative trigger to description', () => {

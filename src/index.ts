@@ -20,7 +20,7 @@ const program = new Command();
 program
   .name('claude-insights')
   .description('Analyze Claude Code /insight reports and generate actionable files')
-  .version('1.4.3');
+  .version('1.4.4');
 
 program
   .command('analyze')
@@ -30,7 +30,8 @@ program
   .option('--apply', 'Merge output directly into the project (appends to CLAUDE.md, merges settings.json, places skills)')
   .option('--facets [dir]', 'Enrich analysis with facet data from ~/.claude/usage-data/facets/ (or specify a directory)')
   .option('--wait [seconds]', 'Wait for the report file to appear (default: 300s)')
-  .action(async (file: string | undefined, opts: { outputDir?: string; apply?: boolean; facets?: string | boolean; wait?: string | boolean }) => {
+  .option('--no-history', 'Skip saving this run to the local analysis history')
+  .action(async (file: string | undefined, opts: { outputDir?: string; apply?: boolean; facets?: string | boolean; wait?: string | boolean; history: boolean }) => {
     try {
       // 1. Detect report path
       let filePath: string;
@@ -106,11 +107,13 @@ program
         console.log(formatApplySummary(result));
 
         // Save history and show trend
-        const historyEntry = toHistoryEntry(data, output, filePath);
-        const previousEntry = getLatestEntry();
-        saveHistoryEntry(historyEntry);
-        const trend = buildTrendReport(historyEntry, previousEntry);
-        console.log(formatTrendReport(trend));
+        if (opts.history) {
+          const historyEntry = toHistoryEntry(data, output, filePath);
+          const previousEntry = getLatestEntry();
+          saveHistoryEntry(historyEntry);
+          const trend = buildTrendReport(historyEntry, previousEntry);
+          console.log(formatTrendReport(trend));
+        }
       } else {
         // Standard generate mode
         let outputDir: string;
@@ -129,11 +132,13 @@ program
         }
 
         // Save history and show trend
-        const historyEntry = toHistoryEntry(data, output, filePath);
-        const previousEntry = getLatestEntry();  // Get BEFORE saving
-        saveHistoryEntry(historyEntry);           // Then save
-        const trend = buildTrendReport(historyEntry, previousEntry);
-        console.log(formatTrendReport(trend));
+        if (opts.history) {
+          const historyEntry = toHistoryEntry(data, output, filePath);
+          const previousEntry = getLatestEntry();
+          saveHistoryEntry(historyEntry);
+          const trend = buildTrendReport(historyEntry, previousEntry);
+          console.log(formatTrendReport(trend));
+        }
 
         console.log('Next steps:');
         console.log('  1. Read insights-README.md for placement instructions');
@@ -142,7 +147,7 @@ program
           console.log('  3. Merge settings-insights.json into .claude/settings.json');
         }
         if (output.skills.length > 0) {
-          const firstSkill = output.skills[0].filename.replace('.SKILL.md', '');
+          const firstSkill = output.skills[0].dirName;
           console.log(`  ${Object.keys(output.settingsJson).length > 0 ? '4' : '3'}. Copy skills to .claude/skills/ and test with /${firstSkill}`);
         }
       }
