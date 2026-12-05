@@ -13,4 +13,4 @@ Verification on 5 December 2026:
 - All three local links on the page resolved in the checkout.
 - The landing page was visually checked at desktop and 390px mobile widths. The mobile viewport had no horizontal overflow. Keyboard Tab reached the skip link.
 
-The demo script, captions, transcript outline, and draft launch copy are in this directory. A recording and publication preview remain to be completed before public launch. The repository's dependency install reported 16 npm audit findings. Dependency changes require separate review.
+The 96-second captioned demo, transcript, and draft launch copy are in this directory. A publication preview remains to be completed before public launch. The repository's dependency install reported 16 npm audit findings. Dependency changes require separate review.
